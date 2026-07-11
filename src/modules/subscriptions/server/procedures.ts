@@ -36,7 +36,7 @@ export const subscriptionsRouter = createTRPCRouter({
                 .where(
                     and(
                         eq(subscriptions.viewerId, ctx.user.id),
-                        eq(subscriptions.viewerId, ctx.user.id),
+                        eq(subscriptions.creatorId, userId),
                     )
                 )
                 .returning();
