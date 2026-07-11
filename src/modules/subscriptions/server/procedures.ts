@@ -1,6 +1,5 @@
 import { db } from "@/db";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
-import { create } from "domain";
 import { subscriptions } from "@/db/schema";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -37,7 +36,7 @@ export const subscriptionsRouter = createTRPCRouter({
                 .where(
                     and(
                         eq(subscriptions.viewerId, ctx.user.id),
-                        eq(subscriptions.viewerId, ctx.user.id),
+                        eq(subscriptions.creatorId, userId),
                     )
                 )
                 .returning();
