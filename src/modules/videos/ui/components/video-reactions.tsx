@@ -28,7 +28,7 @@ export const VideoReactions = ({
             utils.videos.getOne.invalidate({ id: videoId });
         },
         onError: (error) => {
-            toast.error("Something went worng")
+            toast.error("Something went wrong")
 
             if(error.data?.code === "UNAUTHORIZED") {
                 clerk.openSignIn();
@@ -40,7 +40,7 @@ export const VideoReactions = ({
             utils.videos.getOne.invalidate({ id: videoId });
         },
         onError: (error) => {
-            toast.error("Something went worng")
+            toast.error("Something went wrong")
 
             if(error.data?.code === "UNAUTHORIZED") {
                 clerk.openSignIn();
