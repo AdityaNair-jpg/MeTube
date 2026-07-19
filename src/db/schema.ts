@@ -1,9 +1,6 @@
 import { pgTable, uuid, text, timestamp, uniqueIndex, integer, pgEnum, primaryKey } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema, createSelectSchema, createUpdateSchema } from "drizzle-zod";
-import { duration } from "drizzle-orm/gel-core";
-import { time } from "console";
-import { subscribe } from "diagnostics_channel";
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
